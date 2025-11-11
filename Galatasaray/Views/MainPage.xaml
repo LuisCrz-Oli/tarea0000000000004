@@ -1,72 +1,631 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="Galatasaray.MainPage">
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Galatasaray.MainPage"
+    Title="Sensores"
+    BackgroundColor="#0D0221">
 
-    <ScrollView>
-        <VerticalStackLayout Padding="20" Spacing="16">
-            <Grid ColumnDefinitions="*,*">
-                <Button Text="Iniciar todos" Command="{Binding StartAllCommand}" />
-                <Button Text="Detener todos" Command="{Binding StopAllCommand}" />
-            </Grid>
+    <ContentPage.Resources>
+       
+        <Color x:Key="PageBg">#0A0E17</Color>
+        <Color x:Key="CardBg">#151922</Color>
 
-            <!-- Acelerómetro -->
-            <Frame>
-                <VerticalStackLayout Spacing="6">
-                    <Label Text="Acelerómetro" FontAttributes="Bold"/>
-                    <Label FontSize="28"
-                 Text="{Binding AccelX, StringFormat='X {0:F2} g'}"/>
-                    <Label FontSize="28"
-                 Text="{Binding AccelY, StringFormat='Y {0:F2} g'}"/>
-                    <Label FontSize="28"
-                 Text="{Binding AccelZ, StringFormat='Z {0:F2} g'}"/>
-                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
-                        <Label Text="Activo" VerticalOptions="Center"/>
-                        <Switch IsEnabled="{Binding AccelSupported}" IsToggled="{Binding AccelOn}"/>
+        <Color x:Key="NeonPink">#FF3366</Color>
+        <Color x:Key="NeonCyan">#00D9FF</Color>
+        <Color x:Key="NeonYellow">#FFD93D</Color>
+        <Color x:Key="NeonGreen">#6BCF7F</Color>
+        <Color x:Key="NeonPurple">#A855F7</Color>
+        <Color x:Key="NeonOrange">#FF6B35</Color>
+
+        <Style TargetType="Frame" x:Key="GlowCard">
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Margin" Value="0,10" />
+            <Setter Property="CornerRadius" Value="25" />
+            <Setter Property="HasShadow" Value="True" />
+            <Setter Property="BackgroundColor" Value="{StaticResource CardBg}" />
+        </Style>
+
+        <Style TargetType="Button" x:Key="FloatingStart">
+            <Setter Property="BackgroundColor" Value="{StaticResource NeonGreen}" />
+            <Setter Property="TextColor" Value="#000000" />
+            <Setter Property="CornerRadius" Value="35" />
+            <Setter Property="WidthRequest" Value="70" />
+            <Setter Property="HeightRequest" Value="70" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="FontSize" Value="28" />
+        </Style>
+
+        <Style TargetType="Button" x:Key="FloatingStop">
+            <Setter Property="BackgroundColor" Value="{StaticResource NeonPink}" />
+            <Setter Property="TextColor" Value="#FFFFFF" />
+            <Setter Property="CornerRadius" Value="35" />
+            <Setter Property="WidthRequest" Value="70" />
+            <Setter Property="HeightRequest" Value="70" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="FontSize" Value="28" />
+        </Style>
+
+        <Style TargetType="Switch">
+            <Setter Property="OnColor" Value="{StaticResource NeonGreen}" />
+            <Setter Property="ThumbColor" Value="White" />
+            <Setter Property="Scale" Value="1.2" />
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid>
+        <ScrollView>
+            <VerticalStackLayout Padding="16,12" Spacing="0">
+
+                <Label Text="DASHBOARD SENSORES" 
+                       FontSize="26"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource NeonCyan}"
+                       HorizontalOptions="Center"
+                       Margin="0,10,0,30"/>
+
+                <!-- ACELERÓMETRO -->
+                <Frame Style="{StaticResource GlowCard}" BorderColor="{StaticResource NeonPink}">
+                    <Grid Padding="20" RowSpacing="20">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <Grid ColumnDefinitions="*,Auto" Grid.Row="0">
+                            <Label Text="⚡ ACELERÓMETRO" 
+                                   FontSize="20" 
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource NeonPink}"
+                                   VerticalOptions="Center"/>
+                            <Switch IsEnabled="{Binding AccelSupported}" 
+                                    IsToggled="{Binding AccelOn}"
+                                    Grid.Column="1"/>
+                        </Grid>
+
+                        <Grid Grid.Row="1" ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                            <!-- X -->
+                            <VerticalStackLayout Grid.Column="0" Spacing="12">
+                                <Frame CornerRadius="60"
+                                       WidthRequest="120"
+                                       HeightRequest="120"
+                                       BackgroundColor="#1A0B2E"
+                                       BorderColor="{StaticResource NeonPink}"
+                                       HasShadow="False"
+                                       Padding="0"
+                                       HorizontalOptions="Center">
+                                    <VerticalStackLayout VerticalOptions="Center" Spacing="0">
+                                        <Label Text="X" 
+                                               FontSize="16" 
+                                               FontAttributes="Bold"
+                                               TextColor="{StaticResource NeonPink}"
+                                               HorizontalOptions="Center"/>
+                                        <Label Text="{Binding AccelX, StringFormat='{0:F2}'}" 
+                                               FontSize="32"
+                                               FontAttributes="Bold"
+                                               TextColor="White"
+                                               HorizontalOptions="Center"/>
+                                        <Label Text="g" 
+                                               FontSize="14"
+                                               TextColor="#888888"
+                                               HorizontalOptions="Center"/>
+                                    </VerticalStackLayout>
+                                </Frame>
+                            </VerticalStackLayout>
+
+                            <!-- Y -->
+                            <VerticalStackLayout Grid.Column="1" Spacing="12">
+                                <Frame CornerRadius="60"
+                                       WidthRequest="120"
+                                       HeightRequest="120"
+                                       BackgroundColor="#1A0B2E"
+                                       BorderColor="{StaticResource NeonCyan}"
+                                       HasShadow="False"
+                                       Padding="0"
+                                       HorizontalOptions="Center">
+                                    <VerticalStackLayout VerticalOptions="Center" Spacing="0">
+                                        <Label Text="Y" 
+                                               FontSize="16" 
+                                               FontAttributes="Bold"
+                                               TextColor="{StaticResource NeonCyan}"
+                                               HorizontalOptions="Center"/>
+                                        <Label Text="{Binding AccelY, StringFormat='{0:F2}'}" 
+                                               FontSize="32"
+                                               FontAttributes="Bold"
+                                               TextColor="White"
+                                               HorizontalOptions="Center"/>
+                                        <Label Text="g" 
+                                               FontSize="14"
+                                               TextColor="#888888"
+                                               HorizontalOptions="Center"/>
+                                    </VerticalStackLayout>
+                                </Frame>
+                            </VerticalStackLayout>
+
+                            <!-- Z -->
+                            <VerticalStackLayout Grid.Column="2" Spacing="12">
+                                <Frame CornerRadius="60"
+                                       WidthRequest="120"
+                                       HeightRequest="120"
+                                       BackgroundColor="#1A0B2E"
+                                       BorderColor="{StaticResource NeonYellow}"
+                                       HasShadow="False"
+                                       Padding="0"
+                                       HorizontalOptions="Center">
+                                    <VerticalStackLayout VerticalOptions="Center" Spacing="0">
+                                        <Label Text="Z" 
+                                               FontSize="16" 
+                                               FontAttributes="Bold"
+                                               TextColor="{StaticResource NeonYellow}"
+                                               HorizontalOptions="Center"/>
+                                        <Label Text="{Binding AccelZ, StringFormat='{0:F2}'}" 
+                                               FontSize="32"
+                                               FontAttributes="Bold"
+                                               TextColor="White"
+                                               HorizontalOptions="Center"/>
+                                        <Label Text="g" 
+                                               FontSize="14"
+                                               TextColor="#888888"
+                                               HorizontalOptions="Center"/>
+                                    </VerticalStackLayout>
+                                </Frame>
+                            </VerticalStackLayout>
+                        </Grid>
                     </Grid>
-                </VerticalStackLayout>
-            </Frame>
+                </Frame>
 
-            <!-- Brújula -->
-            <Frame>
-                <VerticalStackLayout Spacing="6">
-                    <Label Text="Brújula" FontAttributes="Bold"/>
-                    <Label FontSize="28" Text="{Binding CompassHeading, StringFormat='{0:F0}°'}"/>
-                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
-                        <Label Text="Activo" VerticalOptions="Center"/>
-                        <Switch IsEnabled="{Binding CompassSupported}" IsToggled="{Binding CompassOn}"/>
+                <!-- BRÚJULA -->
+                <Frame Style="{StaticResource GlowCard}" BorderColor="{StaticResource NeonOrange}">
+                    <Grid Padding="20" RowSpacing="20">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <Grid ColumnDefinitions="*,Auto" Grid.Row="0">
+                            <Label Text="🧭 BRÚJULA" 
+                                   FontSize="20" 
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource NeonOrange}"
+                                   VerticalOptions="Center"/>
+                            <Switch IsEnabled="{Binding CompassSupported}" 
+                                    IsToggled="{Binding CompassOn}"
+                                    Grid.Column="1"/>
+                        </Grid>
+
+                        <VerticalStackLayout Grid.Row="1" Spacing="20">
+                            <!-- Display digital grande -->
+                            <Frame CornerRadius="15"
+                                   BackgroundColor="#000000"
+                                   BorderColor="{StaticResource NeonOrange}"
+                                   Padding="30,20"
+                                   HasShadow="False">
+                                <VerticalStackLayout Spacing="8">
+                                    <Label Text="DIRECCIÓN" 
+                                           FontSize="12"
+                                           FontAttributes="Bold"
+                                           TextColor="#666666"
+                                           HorizontalOptions="Center"/>
+                                    <HorizontalStackLayout HorizontalOptions="Center" Spacing="8">
+                                        <Label Text="{Binding CompassHeading, StringFormat='{0:F0}'}" 
+                                               FontSize="64"
+                                               FontAttributes="Bold"
+                                               TextColor="{StaticResource NeonOrange}"/>
+                                        <Label Text="°" 
+                                               FontSize="42"
+                                               FontAttributes="Bold"
+                                               TextColor="{StaticResource NeonOrange}"
+                                               VerticalOptions="Start"
+                                               Margin="0,8,0,0"/>
+                                    </HorizontalStackLayout>
+                                </VerticalStackLayout>
+                            </Frame>
+
+                            <!-- Barra horizontal de dirección -->
+                            <Grid RowSpacing="10">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="50"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <!-- Indicador superior -->
+                                <BoxView Grid.Row="0"
+                                         Color="{StaticResource NeonOrange}"
+                                         WidthRequest="4"
+                                         HeightRequest="20"
+                                         CornerRadius="2"
+                                         HorizontalOptions="Center"/>
+
+                                <!-- Barra de dirección -->
+                                <Frame Grid.Row="1"
+                                       CornerRadius="25"
+                                       BackgroundColor="#1A0B2E"
+                                       BorderColor="{StaticResource NeonOrange}"
+                                       Padding="0"
+                                       HasShadow="False">
+                                    <Grid>
+                                        <!-- Marcas de dirección -->
+                                        <HorizontalStackLayout HorizontalOptions="Center" 
+                                                               VerticalOptions="Center" 
+                                                               Spacing="40">
+                                            <VerticalStackLayout Spacing="4">
+                                                <Label Text="N" 
+                                                       FontSize="18" 
+                                                       FontAttributes="Bold"
+                                                       TextColor="{StaticResource NeonOrange}"
+                                                       HorizontalOptions="Center"/>
+                                                <Label Text="0°" 
+                                                       FontSize="10"
+                                                       TextColor="#666666"
+                                                       HorizontalOptions="Center"/>
+                                            </VerticalStackLayout>
+
+                                            <VerticalStackLayout Spacing="4">
+                                                <Label Text="E" 
+                                                       FontSize="16"
+                                                       TextColor="{StaticResource NeonCyan}"
+                                                       HorizontalOptions="Center"/>
+                                                <Label Text="90°" 
+                                                       FontSize="10"
+                                                       TextColor="#666666"
+                                                       HorizontalOptions="Center"/>
+                                            </VerticalStackLayout>
+
+                                            <VerticalStackLayout Spacing="4">
+                                                <Label Text="S" 
+                                                       FontSize="16"
+                                                       TextColor="#666666"
+                                                       HorizontalOptions="Center"/>
+                                                <Label Text="180°" 
+                                                       FontSize="10"
+                                                       TextColor="#666666"
+                                                       HorizontalOptions="Center"/>
+                                            </VerticalStackLayout>
+
+                                            <VerticalStackLayout Spacing="4">
+                                                <Label Text="O" 
+                                                       FontSize="16"
+                                                       TextColor="{StaticResource NeonCyan}"
+                                                       HorizontalOptions="Center"/>
+                                                <Label Text="270°" 
+                                                       FontSize="10"
+                                                       TextColor="#666666"
+                                                       HorizontalOptions="Center"/>
+                                            </VerticalStackLayout>
+                                        </HorizontalStackLayout>
+                                    </Grid>
+                                </Frame>
+
+                                <!-- Texto de orientación -->
+                                <Label Grid.Row="2"
+                                       Text="Norte Magnético"
+                                       FontSize="12"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource NeonOrange}"
+                                       HorizontalOptions="Center"
+                                       Margin="0,8,0,0"/>
+                            </Grid>
+
+                            
+                            <Grid HeightRequest="140" WidthRequest="300" HorizontalOptions="Center">
+                                <!-- Líneas de fondo -->
+                                <BoxView Color="#333333" HeightRequest="2" VerticalOptions="Center"/>
+                                <BoxView Color="#333333" WidthRequest="2" HorizontalOptions="Center"/>
+
+                                <!-- Pétalos direccionales -->
+                                <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="20">
+                                    <!-- Norte -->
+                                    <Frame CornerRadius="8"
+                                           WidthRequest="50"
+                                           HeightRequest="50"
+                                           BackgroundColor="#1A0B2E"
+                                           BorderColor="{StaticResource NeonOrange}"
+                                           HasShadow="False"
+                                           Padding="0">
+                                        <Label Text="N" 
+                                               FontSize="24"
+                                               FontAttributes="Bold"
+                                               TextColor="{StaticResource NeonOrange}"
+                                               HorizontalOptions="Center"
+                                               VerticalOptions="Center"/>
+                                    </Frame>
+
+                                    <!-- Este -->
+                                    <Frame CornerRadius="8"
+                                           WidthRequest="50"
+                                           HeightRequest="50"
+                                           BackgroundColor="#1A0B2E"
+                                           BorderColor="{StaticResource NeonCyan}"
+                                           HasShadow="False"
+                                           Padding="0">
+                                        <Label Text="E" 
+                                               FontSize="20"
+                                               FontAttributes="Bold"
+                                               TextColor="{StaticResource NeonCyan}"
+                                               HorizontalOptions="Center"
+                                               VerticalOptions="Center"/>
+                                    </Frame>
+
+                                    <!-- Sur -->
+                                    <Frame CornerRadius="8"
+                                           WidthRequest="50"
+                                           HeightRequest="50"
+                                           BackgroundColor="#1A0B2E"
+                                           BorderColor="#666666"
+                                           HasShadow="False"
+                                           Padding="0">
+                                        <Label Text="S" 
+                                               FontSize="20"
+                                               TextColor="#888888"
+                                               HorizontalOptions="Center"
+                                               VerticalOptions="Center"/>
+                                    </Frame>
+
+                                    <!-- Oeste -->
+                                    <Frame CornerRadius="8"
+                                           WidthRequest="50"
+                                           HeightRequest="50"
+                                           BackgroundColor="#1A0B2E"
+                                           BorderColor="{StaticResource NeonCyan}"
+                                           HasShadow="False"
+                                           Padding="0">
+                                        <Label Text="O" 
+                                               FontSize="20"
+                                               FontAttributes="Bold"
+                                               TextColor="{StaticResource NeonCyan}"
+                                               HorizontalOptions="Center"
+                                               VerticalOptions="Center"/>
+                                    </Frame>
+                                </HorizontalStackLayout>
+                            </Grid>
+                        </VerticalStackLayout>
                     </Grid>
-                </VerticalStackLayout>
-            </Frame>
+                </Frame>
 
-            <!-- Barómetro -->
-            <Frame>
-                <VerticalStackLayout Spacing="6">
-                    <Label Text="Barómetro" FontAttributes="Bold"/>
-                    <Label FontSize="28" Text="{Binding BaroHpa, StringFormat='{0:F1} hPa'}"/>
-                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
-                        <Label Text="Activo" VerticalOptions="Center"/>
-                        <Switch IsEnabled="{Binding BaroSupported}" IsToggled="{Binding BaroOn}"/>
+                <!-- BARÓMETRO -->
+                <Frame Style="{StaticResource GlowCard}" BorderColor="{StaticResource NeonPurple}">
+                    <Grid Padding="20,20" RowSpacing="20">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <Grid ColumnDefinitions="*,Auto" Grid.Row="0">
+                            <Label Text="🌡️ BARÓMETRO" 
+                                   FontSize="20" 
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource NeonPurple}"
+                                   VerticalOptions="Center"/>
+                            <Switch IsEnabled="{Binding BaroSupported}" 
+                                    IsToggled="{Binding BaroOn}"
+                                    Grid.Column="1"/>
+                        </Grid>
+
+                        <VerticalStackLayout Grid.Row="1" Spacing="16">
+                            <Frame CornerRadius="15"
+                                   BackgroundColor="#000000"
+                                   BorderColor="{StaticResource NeonPurple}"
+                                   Padding="20,24"
+                                   HasShadow="False">
+                                <HorizontalStackLayout HorizontalOptions="Center" Spacing="8">
+                                    <Label Text="{Binding BaroHpa, StringFormat='{0:F1}'}" 
+                                           FontSize="52"
+                                           FontAttributes="Bold"
+                                           TextColor="{StaticResource NeonPurple}"/>
+                                    <Label Text="hPa" 
+                                           FontSize="22"
+                                           FontAttributes="Bold"
+                                           TextColor="#888888"
+                                           VerticalOptions="End"
+                                           Margin="0,0,0,12"/>
+                                </HorizontalStackLayout>
+                            </Frame>
+
+                            <Grid ColumnDefinitions="*,*,*,*,*" ColumnSpacing="6" HeightRequest="30">
+                                <Frame Grid.Column="0" CornerRadius="8" Padding="0" 
+                                       BackgroundColor="{StaticResource NeonCyan}" HasShadow="False"/>
+                                <Frame Grid.Column="1" CornerRadius="8" Padding="0" 
+                                       BackgroundColor="{StaticResource NeonGreen}" HasShadow="False"/>
+                                <Frame Grid.Column="2" CornerRadius="8" Padding="0" 
+                                       BackgroundColor="{StaticResource NeonYellow}" HasShadow="False"/>
+                                <Frame Grid.Column="3" CornerRadius="8" Padding="0" 
+                                       BackgroundColor="{StaticResource NeonOrange}" HasShadow="False"/>
+                                <Frame Grid.Column="4" CornerRadius="8" Padding="0" 
+                                       BackgroundColor="#333333" HasShadow="False"/>
+                            </Grid>
+
+                            <Grid ColumnDefinitions="*,*,*">
+                                <Label Grid.Column="0" Text="BAJO" FontSize="11" 
+                                       TextColor="{StaticResource NeonCyan}" 
+                                       FontAttributes="Bold"
+                                       HorizontalOptions="Start"/>
+                                <Label Grid.Column="1" Text="NORMAL" FontSize="11" 
+                                       TextColor="{StaticResource NeonGreen}" 
+                                       FontAttributes="Bold"
+                                       HorizontalOptions="Center"/>
+                                <Label Grid.Column="2" Text="ALTO" FontSize="11" 
+                                       TextColor="{StaticResource NeonOrange}" 
+                                       FontAttributes="Bold"
+                                       HorizontalOptions="End"/>
+                            </Grid>
+                        </VerticalStackLayout>
                     </Grid>
-                </VerticalStackLayout>
-            </Frame>
+                </Frame>
 
-            <!-- Giroscopio -->
-            <Frame>
-                <VerticalStackLayout Spacing="6">
-                    <Label Text="Giroscopio" FontAttributes="Bold"/>
-                    <Label FontSize="28" Text="{Binding GyroX, StringFormat='X {0:F2} rad/s'}"/>
-                    <Label FontSize="28" Text="{Binding GyroY, StringFormat='Y {0:F2} rad/s'}"/>
-                    <Label FontSize="28" Text="{Binding GyroZ, StringFormat='Z {0:F2} rad/s'}"/>
-                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
-                        <Label Text="Activo" VerticalOptions="Center"/>
-                        <Switch IsEnabled="{Binding GyroSupported}" IsToggled="{Binding GyroOn}"/>
+                <!-- GIROSCOPIO -->
+                <Frame Style="{StaticResource GlowCard}" BorderColor="{StaticResource NeonGreen}">
+                    <Grid Padding="20" RowSpacing="20">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <Grid ColumnDefinitions="*,Auto" Grid.Row="0">
+                            <Label Text="🔄 GIROSCOPIO" 
+                                   FontSize="20" 
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource NeonGreen}"
+                                   VerticalOptions="Center"/>
+                            <Switch IsEnabled="{Binding GyroSupported}" 
+                                    IsToggled="{Binding GyroOn}"
+                                    Grid.Column="1"/>
+                        </Grid>
+
+                        <Grid Grid.Row="1" ColumnDefinitions="*,*,*" ColumnSpacing="16">
+                            <!-- X -->
+                            <VerticalStackLayout Grid.Column="0" Spacing="10">
+                                <Label Text="PITCH" 
+                                       FontSize="13" 
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource NeonPink}"
+                                       HorizontalOptions="Center"/>
+
+                                <Frame CornerRadius="10" 
+                                       BackgroundColor="#000000"
+                                       BorderColor="{StaticResource NeonPink}"
+                                       Padding="8,12"
+                                       HasShadow="False">
+                                    <VerticalStackLayout Spacing="2">
+                                        <Label Text="{Binding GyroX, StringFormat='{0:F2}'}" 
+                                               FontSize="26"
+                                               FontAttributes="Bold"
+                                               TextColor="{StaticResource NeonPink}"
+                                               HorizontalOptions="Center"/>
+                                        <Label Text="rad/s" 
+                                               FontSize="10"
+                                               TextColor="#666666"
+                                               HorizontalOptions="Center"/>
+                                    </VerticalStackLayout>
+                                </Frame>
+
+                                <!-- Barra vertical simple -->
+                                <Frame CornerRadius="8" 
+                                       HeightRequest="120"
+                                       Padding="4"
+                                       BackgroundColor="#1A0B2E"
+                                       BorderColor="{StaticResource NeonPink}"
+                                       HasShadow="False">
+                                    <ProgressBar ProgressColor="{StaticResource NeonPink}"
+                                                 BackgroundColor="#2A2A2A"
+                                                 Rotation="180"
+                                                 VerticalOptions="Fill"/>
+                                </Frame>
+                            </VerticalStackLayout>
+
+                            <!-- Y -->
+                            <VerticalStackLayout Grid.Column="1" Spacing="10">
+                                <Label Text="ROLL" 
+                                       FontSize="13" 
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource NeonCyan}"
+                                       HorizontalOptions="Center"/>
+
+                                <Frame CornerRadius="10" 
+                                       BackgroundColor="#000000"
+                                       BorderColor="{StaticResource NeonCyan}"
+                                       Padding="8,12"
+                                       HasShadow="False">
+                                    <VerticalStackLayout Spacing="2">
+                                        <Label Text="{Binding GyroY, StringFormat='{0:F2}'}" 
+                                               FontSize="26"
+                                               FontAttributes="Bold"
+                                               TextColor="{StaticResource NeonCyan}"
+                                               HorizontalOptions="Center"/>
+                                        <Label Text="rad/s" 
+                                               FontSize="10"
+                                               TextColor="#666666"
+                                               HorizontalOptions="Center"/>
+                                    </VerticalStackLayout>
+                                </Frame>
+
+                                <Frame CornerRadius="8" 
+                                       HeightRequest="120"
+                                       Padding="4"
+                                       BackgroundColor="#1A0B2E"
+                                       BorderColor="{StaticResource NeonCyan}"
+                                       HasShadow="False">
+                                    <ProgressBar ProgressColor="{StaticResource NeonCyan}"
+                                                 BackgroundColor="#2A2A2A"
+                                                 Rotation="180"
+                                                 VerticalOptions="Fill"/>
+                                </Frame>
+                            </VerticalStackLayout>
+
+                            <!-- Z -->
+                            <VerticalStackLayout Grid.Column="2" Spacing="10">
+                                <Label Text="YAW" 
+                                       FontSize="13" 
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource NeonYellow}"
+                                       HorizontalOptions="Center"/>
+
+                                <Frame CornerRadius="10" 
+                                       BackgroundColor="#000000"
+                                       BorderColor="{StaticResource NeonYellow}"
+                                       Padding="8,12"
+                                       HasShadow="False">
+                                    <VerticalStackLayout Spacing="2">
+                                        <Label Text="{Binding GyroZ, StringFormat='{0:F2}'}" 
+                                               FontSize="26"
+                                               FontAttributes="Bold"
+                                               TextColor="{StaticResource NeonYellow}"
+                                               HorizontalOptions="Center"/>
+                                        <Label Text="rad/s" 
+                                               FontSize="10"
+                                               TextColor="#666666"
+                                               HorizontalOptions="Center"/>
+                                    </VerticalStackLayout>
+                                </Frame>
+
+                                <Frame CornerRadius="8" 
+                                       HeightRequest="120"
+                                       Padding="4"
+                                       BackgroundColor="#1A0B2E"
+                                       BorderColor="{StaticResource NeonYellow}"
+                                       HasShadow="False">
+                                    <ProgressBar ProgressColor="{StaticResource NeonYellow}"
+                                                 BackgroundColor="#2A2A2A"
+                                                 Rotation="180"
+                                                 VerticalOptions="Fill"/>
+                                </Frame>
+                            </VerticalStackLayout>
+                        </Grid>
                     </Grid>
-                </VerticalStackLayout>
-            </Frame>
+                </Frame>
 
-            <Label FontSize="12" Text="{Binding StatusText}"/>
-        </VerticalStackLayout>
-    </ScrollView>
+                <!-- ESTADO -->
+                <Frame Style="{StaticResource GlowCard}" BorderColor="{StaticResource NeonCyan}" Margin="0,10,0,20">
+                    <Grid Padding="16,12">
+                        <Label Text="{Binding StatusText}" 
+                               FontSize="12"
+                               TextColor="{StaticResource NeonCyan}"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+                    </Grid>
+                </Frame>
 
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Botones flotantes -->
+        <Grid VerticalOptions="End" Padding="20,0,20,30">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Button Grid.Column="0"
+                    Text="▶"
+                    Style="{StaticResource FloatingStart}"
+                    Command="{Binding StartAllCommand}"
+                    HorizontalOptions="Start"/>
+
+            <Button Grid.Column="1"
+                    Text="⏹"
+                    Style="{StaticResource FloatingStop}"
+                    Command="{Binding StopAllCommand}"
+                    HorizontalOptions="End"/>
+        </Grid>
+    </Grid>
 </ContentPage>
